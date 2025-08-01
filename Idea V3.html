@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Ti 💖</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffe0f0, #ffeaea);
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    button {
+      padding: 1rem;
+      margin: 1rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff5e99;
+      color: white;
+      cursor: pointer;
+    }
+
+    #heart {
+      font-size: 3rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #score {
+      margin-top: 1rem;
+    }
+
+    .kitten, .big-kitten {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      transition: transform 0.3s;
+    }
+
+    .kitten {
+      width: 60px;
+      font-size: 60px;
+    }
+
+    .big-kitten {
+      width: 150px;      
+      font-size: 120px;
+    }
+
+    #final-msg {
+      display: none;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Aló mi vida :D 💖</h1>
+  <p>Preparé tres cositas para ti</p>
+
+  <button onclick="window.open('https://open.spotify.com/playlist/7FQZ674Lw2TMhQtPG1ZYxr?si=b6b368663bcd49a7&pt=5683395754203a2b9b3490f8afcf53e1', '_blank')">🎧 Tu Playlist</button>
+  <button onclick="window.open('https://www.youtube.com/watch?v=rrvM5qpR5Xc', '_blank')">🎥 Video Especial</button>
+
+  <div id="game-area">
+    <h2>💗 Mini Juego: ¡Haz clic en el corazón!</h2>
+    <div id="heart" onclick="clickHeart()">❤️</div>
+    <div id="score">Puntaje: 0</div>
+  </div>
+
+  <div id="final-msg">
+    <h2>Owao, qué curioso juego, toma</h2>
+    <button onclick="window.location.href='https://www.canva.com/design/DAGu3v5FjC0/albl2Vw5OoATp7EGbVkXww/edit?utm_content=DAGu3v5FjC0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton'">🎁 Sorpresa :D</button>
+  </div>
+
+  <script>
+    let score = 0;
+    let cats = 0;
+    let bigCats = 0;
+
+    function clickHeart() {
+      score++;
+      document.getElementById('score').innerText = "Puntaje: " + score;
+
+      let emoji = document.createElement("div");
+      emoji.textContent = "🐱";
+      emoji.className = "kitten";
+      emoji.style.left = Math.random() * (window.innerWidth - 50) + "px";
+      emoji.style.top = Math.random() * (window.innerHeight - 50) + "px";
+      document.body.appendChild(emoji);
+
+      cats++;
+
+      if (cats >= 10) {
+        cats = 0;
+
+        let big = document.createElement("div");
+        big.textContent = "🐯";
+        big.className = "big-kitten";
+        big.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        big.style.top = Math.random() * (window.innerHeight - 100) + "px";
+        document.body.appendChild(big);
+        bigCats++;
+
+        let peques = document.querySelectorAll(".kitten");
+        peques.forEach(k => k.remove());
+      }
+
+      if (bigCats >= 10) {
+        document.querySelectorAll(".kitten, .big-kitten").forEach(e => e.remove());
+        document.getElementById("heart").style.display = "none";
+        document.getElementById("score").style.display = "none";
+        document.getElementById("final-msg").style.display = "block";
+      }
+
+      document.getElementById('heart').style.transform = "scale(" + (1 + Math.random() * 0.5) + ")";
+      setTimeout(() => {
+        document.getElementById('heart').style.transform = "scale(1)";
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>
